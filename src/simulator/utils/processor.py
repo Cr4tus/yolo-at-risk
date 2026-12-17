@@ -60,8 +60,10 @@ class PortfolioProcessor:
         
         # Maximum Drawdown calculation for each path
         # We calculate the peak of each path and the drop from that peak
-        peak = np.maximum.accumulate(portfolio_paths, axis=1)
-        drawdowns = (portfolio_paths - peak) / peak
+        # Every path starts at 1.0, so a loss on the first day counts too
+        values = np.insert(portfolio_paths, 0, 1.0, axis=1)
+        peak = np.maximum.accumulate(values, axis=1)
+        drawdowns = (values - peak) / peak
         max_drawdown = np.min(drawdowns)
 
         metrics = RiskMetrics(
