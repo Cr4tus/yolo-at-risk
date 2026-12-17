@@ -42,8 +42,8 @@ def main():
 
         # 4. Data Processing for Simulation & Visualization
         simulation_data = fetch_portfolio_data(
-            tickers=set(config.portfolio.stocks),
-            benchmarks=set(config.portfolio.benchmarks),
+            tickers=config.portfolio.stocks,
+            benchmarks=config.portfolio.benchmarks,
             start_date=config.simulation.calibration_window.start,
             end_date=config.simulation.calibration_window.end,
             dates_format=config.project.dates_format
@@ -105,8 +105,8 @@ def main():
         )
         portfolio_stress, bench_stress = tester.run_stress_tests(
             weights=config.portfolio.weights,
-            tickers=set(config.portfolio.stocks),
-            benchmark_tickers=set(config.portfolio.benchmarks),
+            tickers=config.portfolio.stocks,
+            benchmark_tickers=config.portfolio.benchmarks,
         )
 
         # 7. Visualization

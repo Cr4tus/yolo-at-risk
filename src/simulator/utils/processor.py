@@ -82,8 +82,8 @@ class StressTester:
         self.config = config
         self.date_format = dates_format
 
-    def run_stress_tests(self, weights: list[float], tickers: set[str],
-                        benchmark_tickers: set[str]) -> tuple[dict, dict]:
+    def run_stress_tests(self, weights: list[float], tickers: list[str],
+                        benchmark_tickers: list[str]) -> tuple[dict, dict]:
         portfolio_results = {}
         benchmark_results = {}
         for scenario in self.config.scenarios:

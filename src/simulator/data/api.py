@@ -9,8 +9,8 @@ logger = logging.getLogger(__name__)
 
 
 def fetch_portfolio_data(
-        tickers: set[str],
-        benchmarks: set[str],
+        tickers: list[str],
+        benchmarks: list[str],
         start_date: str,
         end_date: str,
         dates_format: str
@@ -21,7 +21,7 @@ def fetch_portfolio_data(
 
     validate_date_interval(start_date, end_date, dates_format)
 
-    all_symbols = tickers | benchmarks
+    all_symbols = set(tickers) | set(benchmarks)
 
     try:
         data = yf.download(all_symbols, start=start_date, end=end_date, progress=False)
