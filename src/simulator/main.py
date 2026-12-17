@@ -153,7 +153,7 @@ def main():
             )
             reporter.add_portfolio_vs_benchmarks_and_stress_tests_visuals(
                 portfolio_vs_benchmarks_visual_filepath=str(portfolio_vs_benchmark_visual_filepath),
-                stress_test_visual_filepath=str(stress_test_visual_filepath),
+                stress_test_visual_filepath=stress_test_visual_filepath,
             )
 
             reporter.output(str(output_directory / config.output.report.filename))

@@ -45,7 +45,6 @@ output:
   workspace:
     root_directory: "output"
     clear_on_start: true  # true or false
-    timestamp_subdirs: false  # true or false (not implemented yet :D)
 
   assets:
     format: "png"

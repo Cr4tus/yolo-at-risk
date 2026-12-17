@@ -85,8 +85,14 @@ def setup_workspace(configuration: Box) -> Path:
     Prepares the output directory based on the configuration.
     """
 
-    output_directory_path = \
-        get_project_root_dir_path() / configuration.root_directory
+    project_root_path = get_project_root_dir_path().resolve()
+    output_directory_path = (project_root_path / configuration.root_directory).resolve()
+
+    # clear_on_start deletes the directory's content, so keep it to a subdirectory
+    if project_root_path not in output_directory_path.parents:
+        raise ValueError(
+            f"Output directory must be inside the project: {output_directory_path}"
+        )
 
     if configuration.clear_on_start and output_directory_path.exists():
         for item in output_directory_path.iterdir():

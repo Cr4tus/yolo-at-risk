@@ -1,6 +1,9 @@
+from __future__ import annotations
+
 import datetime
 
 from fpdf import FPDF
+from pathlib import Path
 
 from simulator.data.model.simulation_engine_result import SimulationEngineResult
 
@@ -104,7 +107,7 @@ class RiskReporter(FPDF):
 
     def add_portfolio_vs_benchmarks_and_stress_tests_visuals(self,
                                                             portfolio_vs_benchmarks_visual_filepath: str,
-                                                            stress_test_visual_filepath: str):
+                                                            stress_test_visual_filepath: Path | None):
         self.add_page()
         self.set_font('helvetica', 'B', 16)
         self.cell(0, 10, "3. Historical Benchmarking & Stress Testing", 0, 1, 'C')
@@ -113,6 +116,10 @@ class RiskReporter(FPDF):
         self.cell(0, 10, "Performance vs. Benchmarks", 0, 1, 'L')
         self.image(portfolio_vs_benchmarks_visual_filepath, x=10, w=180)
         
+        # No chart when every stress scenario failed
+        if stress_test_visual_filepath is None:
+            return
+
         self.ln(10)
         self.cell(0, 10, "Crisis Scenarios:", 0, 1, 'L')
-        self.image(stress_test_visual_filepath, x=10, w=180)
+        self.image(str(stress_test_visual_filepath), x=10, w=180)
