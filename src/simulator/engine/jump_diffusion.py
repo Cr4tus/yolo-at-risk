@@ -23,9 +23,10 @@ class JumpDiffusionSimulator(BaseSimulator):
         sigma = returns.std().values
         
         # Jump settings (Lambda = jumps per year, J_mu = jump size, J_sigma = jump vol)
-        lam = self.config.simulation.get('jump_lambda', 0.1) 
-        j_mu = self.config.simulation.get('jump_mu', -0.05)
-        j_sigma = self.config.simulation.get('jump_sigma', 0.1)
+        jump_config = self.config.simulation.jump
+        lam = jump_config['lambda']
+        j_mu = jump_config['mu']
+        j_sigma = jump_config['sigma']
 
         results = []
 
