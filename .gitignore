@@ -34,3 +34,5 @@ Thumbs.db
 
 # -- Others ---
 !config.yaml
+# Images used by the README
+!docs/*.png
