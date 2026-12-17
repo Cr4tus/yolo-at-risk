@@ -81,17 +81,19 @@ class RiskReporter(FPDF):
         self.set_y(self.get_y() + 5)
         self.set_font('helvetica', 'B', 11)
         self.cell(40, 10, "Engine", 1)
-        self.cell(50, 10, "Exp. Return (%)", 1)
-        self.cell(50, 10, "95% VaR (%)", 1)
-        self.cell(50, 10, "Max Drawdown (%)", 1)
+        self.cell(37, 10, "Exp. Return", 1)
+        self.cell(37, 10, "95% VaR", 1)
+        self.cell(37, 10, "95% CVaR", 1)
+        self.cell(39, 10, "Max Drawdown", 1)
         self.ln()
         
         self.set_font('helvetica', '', 11)
         for engine, data in engine_to_results_map.items():
             self.cell(40, 10, engine.replace('_', ' ').title(), 1)
-            self.cell(50, 10, f"{data.metrics.expected_return:.2%}", 1)
-            self.cell(50, 10, f"{data.metrics.var_95:.2%}", 1)
-            self.cell(50, 10, f"{data.metrics.max_drawdown:.2%}", 1)
+            self.cell(37, 10, f"{data.metrics.expected_return:.2%}", 1)
+            self.cell(37, 10, f"{data.metrics.var_95:.2%}", 1)
+            self.cell(37, 10, f"{data.metrics.cvar_95:.2%}", 1)
+            self.cell(39, 10, f"{data.metrics.max_drawdown:.2%}", 1)
             self.ln()
 
 
