@@ -1,4 +1,4 @@
-# knot
+# yolo-at-risk
 
 A Python command-line tool that simulates the value of a stock portfolio, replays it over historical periods and writes the results to charts and a PDF report. Prices come from Yahoo Finance through `yfinance`.
 
@@ -16,8 +16,8 @@ The chart above comes from one run with the default `config.yaml`. Simulations a
 ## Install and run
 
 ```bash
-git clone https://github.com/Cr4tus/knot.git
-cd knot
+git clone https://github.com/Cr4tus/yolo-at-risk.git
+cd yolo-at-risk
 python3 -m venv venv
 source venv/bin/activate
 pip install --upgrade pip
