@@ -15,7 +15,7 @@ class RiskReporter(FPDF):
     def header(self):
         if self.page_no() > 1:
             self.set_font('helvetica', 'I', 8)
-            self.cell(0, 10, f"Portfolio Risk Report - {self.cfg.portfolio.stocks}", 0, 0, 'R')
+            self.cell(0, 10, f"Portfolio Risk Report - {', '.join(self.cfg.portfolio.stocks)}", 0, 0, 'R')
             self.ln(10)
 
 
@@ -44,9 +44,10 @@ class RiskReporter(FPDF):
         self.ln(20)
         self.set_font('helvetica', '', 11)
         intro_text = (
-            "This report provides a comprehensive stress test and probabilistic simulation of the target portfolio. "
-            "We employ a 'Multi-Engine' approach, comparing three distinct stochastic models to capture different "
-            "market regimes: standard Monte Carlo, Geometric Brownian Motion (GBM), and Merton Jump Diffusion. "
+            "This report simulates the target portfolio with three models and replays it over historical periods. "
+            "The models are correlated geometric Brownian motion (GBM), a bootstrap that resamples historical "
+            "return days, and Merton jump diffusion (correlated GBM plus independent jumps per asset, with jump "
+            "parameters taken from the configuration and not fitted to data)."
             f"\n\nHistorical data calibration period: {start_date} to {end_date}."
         )
         self.multi_cell(0, 7, intro_text)
@@ -55,7 +56,8 @@ class RiskReporter(FPDF):
         self.set_font('helvetica', 'B', 12)
         self.cell(0, 10, "Primary Risk Metric: Value at Risk (VaR)", 0, 1, 'L')
         self.set_font('times', 'I', 12)
-        self.cell(0, 7, "VaR_alpha = inf { l in R : P(L > l) <= 1 - alpha }")
+        self.cell(0, 7, "VaR_95 = 5th percentile of the simulated total return R", 0, 1)
+        self.cell(0, 7, "CVaR_95 = E[ R | R <= VaR_95 ]")
 
 
     def add_correlation_heatmap_visual_and_simulations_comparison(self,

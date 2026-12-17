@@ -31,8 +31,8 @@ simulation:
     start: "2025-01-01"
     end: "2026-01-01"
   active_engines:
-    - "monte_carlo"
     - "geometric_brownian"
+    - "historical_bootstrap"
     - "jump_diffusion"
 
 stress_tests:

@@ -9,21 +9,32 @@ logger = logging.getLogger(__name__)
 class GeometricBrownianSimulator(BaseSimulator):
     def run(self, n_simulations: int, days: int):
         """
-        Runs simulation by sampling historical return days.
+        Correlated geometric Brownian motion using a Cholesky decomposition.
         """
 
-        logger.info(f"Starting Historical Geometric Brownian Motion on {len(self.tickers)} assets.")
+        logger.info(f"Starting geometric Brownian motion on {len(self.tickers)} assets.")
 
-        returns = self.data[self.tickers].pct_change().dropna().values
+        # Use log returns for GBM math
+        asset_data = self.data[self.tickers]
+        returns = np.log(asset_data / asset_data.shift(1)).dropna()
+        
+        avg_returns = returns.mean().values
+        cov_matrix = returns.cov().values
+        
+        # Cholesky decomposition
+        L = np.linalg.cholesky(cov_matrix)
+
         results = []
 
 
         for _ in range(n_simulations):
-            indices = np.random.choice(len(returns), size=days, replace=True)
-            sampled_returns = returns[indices]
+            # Generate correlated random walks
+            drift = avg_returns
+            random_shocks = np.random.normal(0, 1, (days, len(self.tickers)))
+            correlated_shocks = random_shocks @ L.T
             
-            # price_path = (1 + r1) * (1 + r2) ...
-            price_paths = np.cumprod(1 + sampled_returns, axis=0)
+            daily_growth = np.exp(drift + correlated_shocks)
+            price_paths = np.cumprod(daily_growth, axis=0)
             results.append(price_paths)
 
 

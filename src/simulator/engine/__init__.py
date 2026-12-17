@@ -6,8 +6,8 @@ from pandas import DataFrame
 from simulator.engine.base import BaseSimulator
 # Those imports are needed in order to see the classes
 from simulator.engine.geometric_brownian import GeometricBrownianSimulator
+from simulator.engine.historical_bootstrap import HistoricalBootstrapSimulator
 from simulator.engine.jump_diffusion import JumpDiffusionSimulator
-from simulator.engine.monte_carlo import MonteCarloSimulator
 
 
 def simulator_factory(simulation_type: str, data: DataFrame, config: Box) -> BaseSimulator:
