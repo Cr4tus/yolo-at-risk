@@ -53,7 +53,8 @@ def main():
         simulation_benchmark_returns = simulation_data[config.portfolio.benchmarks].pct_change().dropna()
         target_date = (
             datetime.strptime(config.simulation.calibration_window.end, config.project.dates_format)
-            + timedelta(days=config.simulation.days_ahead)
+            # days_ahead counts trading days, about 252 per calendar year
+            + timedelta(days=round(config.simulation.days_ahead * 365 / 252))
         ).strftime(config.project.dates_format)
 
         # 5. Simulations
